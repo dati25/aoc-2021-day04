@@ -1,0 +1,14 @@
+[project]
+name = "aoc"
+version = "0.1.0"
+description = "Advent of Code - Day 4"
+authors = [
+    {name = "dati25",email = "datiishartava@gmail.com"}
+]
+requires-python = ">=3.12"
+dependencies = [
+]
+
+
+[tool.poetry]
+package-mode = false
