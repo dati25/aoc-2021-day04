@@ -24,3 +24,17 @@ class GameTest:
         score = make_game().score(board=board, drawn_numbers=drawn, last_drawn=24)
 
         assert score == 4512
+
+    def test_winning_turn_when_a_row_completes_first(self) -> None:
+        board = make_board(rows=((1, 2, 3), (4, 5, 6), (7, 8, 9)))
+
+        turn = make_game(draws=(1, 2, 3, 4, 5, 6, 7, 8, 9)).winning_turn(board=board)
+
+        assert turn == 2
+
+    def test_winning_turn_when_a_column_completes_first(self) -> None:
+        board = make_board(rows=((1, 2, 3), (4, 5, 6), (7, 8, 9)))
+
+        turn = make_game(draws=(1, 4, 7, 2, 3, 5, 6, 8, 9)).winning_turn(board=board)
+
+        assert turn == 2
