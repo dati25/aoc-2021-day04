@@ -9,11 +9,11 @@ def make_game(draws: tuple[int, ...] = (), boards: tuple[Board, ...] = ()) -> Ga
 
 
 class GameTest:
-    def test_score_is_sum_of_unmarked_numbers_times_last_drawn(self) -> None:
+    def test_score_at_turn_is_sum_of_unmarked_numbers_times_last_drawn(self) -> None:
         board = make_board(rows=((1, 2), (3, 4)))
-        drawn = {1, 4}
+        game = make_game(draws=(1, 4, 2, 3))
 
-        score = make_game().score(board=board, drawn_numbers=drawn, last_drawn=4)
+        score = game.score_at_turn(board=board, turn=1)
 
         assert score == 20
 

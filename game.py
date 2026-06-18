@@ -19,7 +19,9 @@ class Game:
 
         return min(completion_turns)
 
-    def score(self, *, board: Board, drawn_numbers: set[int], last_drawn: int) -> int:
+    def score_at_turn(self, *, board: Board, turn: int) -> int:
+        drawn_numbers = set(self.draws[: turn + 1])
+        last_drawn = self.draws[turn]
         unmarked_total = sum(
             number for number in board.numbers if number not in drawn_numbers
         )
@@ -27,13 +29,7 @@ class Game:
         return unmarked_total * last_drawn
 
     def _score_at_win(self, board: Board) -> int:
-        turn = self.winning_turn(board)
-        drawn_numbers = set(self.draws[: turn + 1])
-        last_drawn = self.draws[turn]
-
-        return self.score(
-            board=board, drawn_numbers=drawn_numbers, last_drawn=last_drawn
-        )
+        return self.score_at_turn(board=board, turn=self.winning_turn(board))
 
     @property
     def first_winner_score(self) -> int:
