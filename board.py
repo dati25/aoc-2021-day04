@@ -3,7 +3,7 @@ from itertools import chain
 from attrs import frozen
 
 
-@frozen
+@frozen(kw_only=True)
 class Board:
     rows: tuple[tuple[int, ...], ...]
 
