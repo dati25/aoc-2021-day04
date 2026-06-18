@@ -16,3 +16,8 @@ class BoardTest:
             (2, 5),
             (3, 6),
         )
+
+    def test_numbers_are_all_cells_flattened(self) -> None:
+        board = make_board(rows=((1, 2, 3), (4, 5, 6)))
+
+        assert board.numbers == (1, 2, 3, 4, 5, 6)
