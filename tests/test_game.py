@@ -1,11 +1,4 @@
-from test_board import make_board
-
-from board import Board
-from game import Game
-
-
-def make_game(draws: tuple[int, ...] = (), boards: tuple[Board, ...] = ()) -> Game:
-    return Game(draws=draws, boards=boards)
+from helpers import make_board, make_game
 
 
 class GameTest:

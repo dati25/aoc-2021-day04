@@ -1,8 +1,4 @@
-from board import Board
-
-
-def make_board(rows: tuple[tuple[int, ...], ...] = ((1, 2), (3, 4))) -> Board:
-    return Board(rows=rows)
+from helpers import make_board
 
 
 class BoardTest:
