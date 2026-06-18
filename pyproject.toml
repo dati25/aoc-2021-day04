@@ -22,3 +22,7 @@ dev = [
 
 [tool.mypy]
 strict = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+python_classes = ["*Test"]
