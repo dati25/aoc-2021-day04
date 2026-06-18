@@ -30,3 +30,17 @@ class GameTest:
         turn = make_game(draws=(1, 4, 7, 2, 3, 5, 6, 8, 9)).winning_turn(board=board)
 
         assert turn == 2
+
+    def test_first_winner_score_is_the_earliest_board_to_win(self) -> None:
+        early = make_board(rows=((1, 2), (3, 4)))
+        late = make_board(rows=((5, 6), (7, 8)))
+        game = make_game(draws=(1, 2, 5, 6, 3, 4, 7, 8), boards=(early, late))
+
+        assert game.first_winner_score == 14
+
+    def test_last_winner_score_is_the_latest_board_to_win(self) -> None:
+        early = make_board(rows=((1, 2), (3, 4)))
+        late = make_board(rows=((5, 6), (7, 8)))
+        game = make_game(draws=(1, 2, 5, 6, 3, 4, 7, 8), boards=(early, late))
+
+        assert game.last_winner_score == 90
