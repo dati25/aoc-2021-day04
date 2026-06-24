@@ -1,5 +1,6 @@
 from game import Game
 from parsing import Parser
+from scoring import Scorer
 
 EXAMPLE = """\
 7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1
@@ -28,6 +29,7 @@ class IntegrationTest:
     def test_scores_the_example_input(self) -> None:
         draws, boards = Parser().parse(text=EXAMPLE)
         game = Game(draws=draws, boards=boards)
+        scorer = Scorer()
 
-        assert game.first_winner_score == 4512
-        assert game.last_winner_score == 1924
+        assert scorer.first_winner_score(game=game) == 4512
+        assert scorer.last_winner_score(game=game) == 1924
